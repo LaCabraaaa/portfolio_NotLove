@@ -122,11 +122,18 @@
   }
   .hero h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.6s ease-in-out infinite}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
-  .roles-line{
-    font-family:var(--font-head);font-weight:600;font-size:clamp(1rem,2vw,1.2rem);
-    color:var(--text);letter-spacing:-.01em;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+  .roles-line{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px;align-items:center}
+  .role-pill{
+    font-family:var(--font-head);font-weight:600;font-size:clamp(.8rem,1.6vw,.96rem);letter-spacing:-.01em;
+    padding:8px 15px;border-radius:100px;border:1px solid var(--border);background:rgba(148,170,215,.05);color:var(--muted);
+    transition:color .25s,border-color .25s,background .25s,transform .25s,box-shadow .25s;
   }
-  .roles-line .sep{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.85}
+  .role-pill:hover{color:var(--text);border-color:rgba(92,242,214,.4);transform:translateY(-1px)}
+  .role-pill.active{
+    color:#061019;border-color:transparent;background:var(--grad);
+    box-shadow:0 10px 24px -10px rgba(92,242,214,.65);transform:translateY(-1px);
+  }
+  .role-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .lead{color:var(--muted);font-size:1.05rem;max-width:560px;margin-bottom:30px}
   .lead strong{color:var(--text);font-weight:600}
   .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
@@ -145,12 +152,14 @@
   .mini-tag svg{width:14px;height:14px;color:var(--accent)}
 
   /* Tarjeta de perfil */
-  .profile-area{position:relative}
+  .profile-area{position:relative;perspective:1200px}
   .profile-card{
     position:relative;background:linear-gradient(160deg,rgba(18,29,52,.92),rgba(11,18,34,.94));
     border:1px solid var(--border-strong);border-radius:26px;padding:28px;box-shadow:var(--shadow);
-    overflow:hidden;
+    overflow:hidden;transform-style:preserve-3d;will-change:transform;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
   }
+  .profile-card.is-tilting{transition:transform .08s linear,box-shadow .3s}
   .profile-card::before{
     content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
     background:linear-gradient(140deg,rgba(92,242,214,.55),transparent 35%,transparent 65%,rgba(124,108,255,.5));
@@ -230,13 +239,13 @@
   .services-heading{margin:0 0 18px 2px;font-size:1.15rem}
   .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .service-card{
-    position:relative;background:linear-gradient(160deg,rgba(18,29,52,.72),rgba(11,18,34,.8));
+    position:relative;isolation:isolate;background:linear-gradient(160deg,rgba(18,29,52,.72),rgba(11,18,34,.8));
     border:1px solid var(--border);border-radius:var(--radius);padding:26px;
     transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;
   }
   .service-card::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .3s;
-    background:radial-gradient(360px 180px at 20% 0%,rgba(92,242,214,.12),transparent 70%);pointer-events:none;
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;
+    background:radial-gradient(340px 220px at var(--mx,50%) var(--my,0%),rgba(92,242,214,.17),transparent 70%);pointer-events:none;
   }
   .service-card:hover{transform:translateY(-5px);border-color:rgba(92,242,214,.35);box-shadow:0 22px 50px -24px rgba(0,0,0,.75)}
   .service-card:hover::after{opacity:1}
@@ -272,12 +281,25 @@
   .search-box input:focus{border-color:rgba(92,242,214,.5);background:rgba(92,242,214,.05)}
   .servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:16px}
   .server-card{
-    position:relative;display:flex;flex-direction:column;gap:10px;
+    position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;cursor:pointer;
     background:linear-gradient(160deg,rgba(18,29,52,.7),rgba(11,18,34,.78));
     border:1px solid var(--border);border-radius:16px;padding:18px 18px 16px;
     transition:transform .22s,border-color .22s,box-shadow .22s;
     animation:cardIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 28ms);
   }
+  .server-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .server-card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;pointer-events:none;
+    background:radial-gradient(280px 190px at var(--mx,50%) var(--my,50%),rgba(92,242,214,.15),transparent 72%);
+  }
+  .server-card:hover::after{opacity:1}
+  .open-hint{
+    position:absolute;right:15px;bottom:13px;display:inline-flex;align-items:center;gap:3px;
+    font-size:.72rem;font-weight:700;color:var(--accent);opacity:0;transform:translateX(-5px);
+    transition:opacity .22s,transform .22s;pointer-events:none;
+  }
+  .open-hint svg{width:12px;height:12px}
+  .server-card:hover .open-hint,.server-card:focus-visible .open-hint{opacity:1;transform:none}
   @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
   .server-card:hover{transform:translateY(-4px);border-color:rgba(92,242,214,.35);box-shadow:0 20px 44px -24px rgba(0,0,0,.8)}
   .server-card::before{
@@ -308,11 +330,16 @@
   /* ---------- Reseñas ---------- */
   .reviews-cols{columns:2;column-gap:22px}
   .review{
-    break-inside:avoid;margin-bottom:22px;position:relative;
+    break-inside:avoid;margin-bottom:22px;position:relative;isolation:isolate;
     background:linear-gradient(160deg,rgba(18,29,52,.72),rgba(11,18,34,.8));
     border:1px solid var(--border);border-radius:var(--radius);padding:26px 26px 22px;
     transition:transform .25s,border-color .25s,box-shadow .25s;
   }
+  .review::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;pointer-events:none;
+    background:radial-gradient(340px 220px at var(--mx,50%) var(--my,50%),rgba(124,108,255,.16),transparent 72%);
+  }
+  .review:hover::after{opacity:1}
   .review:hover{transform:translateY(-4px);border-color:rgba(124,108,255,.4);box-shadow:0 22px 50px -24px rgba(0,0,0,.8)}
   .quote-mark{
     position:absolute;top:16px;right:22px;font-family:Georgia,serif;font-size:4.2rem;line-height:1;
@@ -369,26 +396,64 @@
   .footer-links{display:flex;gap:18px;flex-wrap:wrap}
   .footer-links a{color:var(--muted);transition:color .2s}
   .footer-links a:hover{color:var(--accent)}
-  .footer-honey{
-    margin-top:24px;padding-top:28px;border-top:1px dashed var(--border);
-    display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  /* ---------- Modal de servidor ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(4,8,16,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
   }
-  .honey-brand{
-    display:flex;flex-direction:column;align-items:center;gap:6px;
-    padding:14px 34px 16px;border-radius:24px;
-    background:radial-gradient(260px 120px at 50% 0%,rgba(251,191,36,.14),transparent 72%),rgba(18,29,52,.45);
-    border:1px solid rgba(251,191,36,.22);
-    box-shadow:0 16px 40px -24px rgba(251,191,36,.45);
-    transition:transform .25s,border-color .25s,box-shadow .25s;
+  .modal.open{opacity:1;visibility:visible}
+  .modal-card{
+    position:relative;width:min(430px,100%);border-radius:24px;padding:28px;overflow:hidden;
+    background:linear-gradient(160deg,#13213b,#0b1222);border:1px solid var(--border-strong);
+    box-shadow:0 34px 80px -24px rgba(0,0,0,.9);transform:translateY(14px) scale(.97);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1);
   }
-  .honey-brand:hover{transform:translateY(-3px);border-color:rgba(251,191,36,.45);box-shadow:0 20px 46px -24px rgba(251,191,36,.6)}
-  .honey-brand img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(251,191,36,.4))}
-  .honey-word{
-    font-family:var(--font-head);font-weight:800;font-size:1.08rem;letter-spacing:.02em;line-height:1.2;
+  .modal.open .modal-card{transform:none}
+  .modal-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(320px 180px at 50% 0%,rgba(92,242,214,.15),transparent 72%);
   }
-  .honey-word .h{color:#fbbf24}
-  .honey-word .m{color:#ffe3a3}
-  .honey-tag{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+  .modal-close{
+    position:absolute;top:16px;right:16px;z-index:2;width:36px;height:36px;border-radius:12px;
+    display:grid;place-items:center;border:1px solid var(--border);background:rgba(148,170,215,.06);color:var(--muted);
+    transition:color .2s,border-color .2s,transform .25s;
+  }
+  .modal-close:hover{color:var(--text);border-color:rgba(92,242,214,.45);transform:rotate(90deg)}
+  .modal-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .modal-close svg{width:16px;height:16px}
+  .modal-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;position:relative;z-index:1;padding-right:30px}
+  .modal-monogram{
+    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;
+    font-family:var(--font-head);font-weight:800;font-size:1.25rem;color:#061019;background:var(--grad);
+    box-shadow:0 10px 26px -12px rgba(92,242,214,.65);
+  }
+  .modal-head h3{font-family:var(--font-head);font-size:1.32rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .modal-head .modal-cat{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
+  .modal-rows{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+  .modal-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:14px;
+    border:1px solid var(--border);background:rgba(148,170,215,.04);font-size:.9rem;
+  }
+  .modal-row .k{color:var(--muted);font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+  .modal-row .v{font-weight:600;text-align:right}
+  .modal-note{
+    position:relative;z-index:1;margin-top:16px;padding-left:12px;border-left:2px solid var(--accent);
+    font-size:.86rem;color:var(--muted);line-height:1.55;
+  }
+  .modal-hint{position:relative;z-index:1;margin-top:14px;font-size:.74rem;color:var(--muted-2);text-align:right}
+
+  /* ---------- Volver arriba ---------- */
+  .back-top{
+    position:fixed;right:22px;bottom:24px;z-index:95;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    color:#061019;background:var(--grad);box-shadow:0 14px 30px -12px rgba(92,242,214,.6);
+    opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;
+    transition:opacity .25s,transform .25s,box-shadow .25s;
+  }
+  .back-top.show{opacity:1;transform:none;pointer-events:auto}
+  .back-top:hover{box-shadow:0 18px 36px -12px rgba(92,242,214,.8);transform:translateY(-2px)}
+  .back-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .back-top svg{width:20px;height:20px}
 
   /* ---------- Toast ---------- */
   .toast{
@@ -441,6 +506,8 @@
     .discord-pill{border-radius:24px;padding:18px;width:100%}
     .servers-summary{text-align:left}
     .panel{padding:24px 20px}
+    .modal-card{padding:24px 20px}
+    .back-top{right:14px;bottom:16px;width:42px;height:42px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -476,13 +543,13 @@
     <div class="hero-copy">
       <span class="eyebrow"><span class="dot"></span>Disponible para nuevos proyectos</span>
       <h1>Hola, soy <span class="grad-text">!NotLove</span> <span class="wave" aria-hidden="true">👋</span></h1>
-      <div class="roles-line">
-        <span>Staff Manager</span><span class="sep" aria-hidden="true"></span>
-        <span>Community Manager</span><span class="sep" aria-hidden="true"></span>
-        <span>Media Manager</span>
+      <div class="roles-line" id="roleRotator" aria-label="Roles: Staff Manager, Community Manager y Media Manager">
+        <button type="button" class="role-pill active">Staff Manager</button>
+        <button type="button" class="role-pill">Community Manager</button>
+        <button type="button" class="role-pill">Media Manager</button>
       </div>
       <p class="lead">
-        Tengo <strong>16 años</strong> y más de tres años trabajando en servidores grandes y pequeños.
+        Tengo <strong>16 años</strong> y más de dos años trabajando en servidores grandes y pequeños.
         Me especializo en <strong>manejar comunidades, organizar equipos de staff y moderar con criterio</strong>,
         sin dejar de lado el buen ambiente dentro del equipo.
       </p>
@@ -533,7 +600,7 @@
         </div>
       </div>
       <div class="float-badge" aria-hidden="true">
-        <span class="num" data-count="39" data-suffix="">0</span>
+        <span class="num" data-count="41" data-suffix="">0</span>
         <span class="txt">roles<br>desempeñados</span>
       </div>
     </div>
@@ -546,7 +613,7 @@
     <div class="stats-grid reveal">
       <div class="stat"><div class="stat-num"><span data-count="3">0</span>+</div><div class="stat-label">Años como Staff Manager</div></div>
       <div class="stat"><div class="stat-num">+<span data-count="15">0</span></div><div class="stat-label">Servidores trabajados</div></div>
-      <div class="stat"><div class="stat-num"><span data-count="39">0</span></div><div class="stat-label">Roles desempeñados</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="41">0</span></div><div class="stat-label">Roles desempeñados</div></div>
       <div class="stat"><div class="stat-num">5–7 <span class="unit">h</span></div><div class="stat-label">Actividad diaria</div></div>
     </div>
   </div>
@@ -718,7 +785,7 @@
           <span id="copyLabel">Copiar usuario</span>
         </button>
       </div>
-      <p class="contact-note">También puedes encontrarme en los servidores donde colaboro actualmente: HoneyMc, MinePan, SpectralMc y SDL eSports.</p>
+      <p class="contact-note">También puedes encontrarme en los proyectos donde colaboro actualmente: MineICE, WoldCraft, SpectralMc, MineSpark, Camilolocho y mi propia comunidad !NotLove.</p>
     </div>
   </div>
 </section>
@@ -737,20 +804,38 @@
     </div>
     <div>© <span id="year">2026</span> !NotLove — Portafolio profesional</div>
   </div>
-  <div class="container">
-    <div class="footer-honey">
-      <div class="honey-brand">
-        <img src="assets/honey-media.png" alt="Logo de Honey Media" width="72" height="72" loading="lazy">
-        <div class="honey-word"><span class="h">Honey</span> <span class="m">Media</span></div>
-        <div class="honey-tag">Media Manager</div>
-      </div>
-    </div>
-  </div>
 </footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
   <span id="toastText">¡Usuario copiado!</span>
+</div>
+
+<!-- Modal de detalle de servidor -->
+<div class="modal" id="serverModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar detalles">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-head">
+      <div class="modal-monogram" id="modalMono" aria-hidden="true">N</div>
+      <div>
+        <h3 id="modalTitle">Servidor</h3>
+        <div class="modal-cat" id="modalCat">Management</div>
+      </div>
+    </div>
+    <div class="modal-rows">
+      <div class="modal-row"><span class="k">Rol desempeñado</span><span class="v" id="modalRole">Manager</span></div>
+      <div class="modal-row"><span class="k">Área</span><span class="v" id="modalArea">Management</span></div>
+      <div class="modal-row"><span class="k">Estado</span><span class="v"><span class="status actual" id="modalStatus"><i></i>Actual</span></span></div>
+    </div>
+    <p class="modal-note" id="modalNote"></p>
+    <div class="modal-hint">Presiona Esc o toca fuera para cerrar</div>
+  </div>
 </div>
 
 <script>
@@ -773,7 +858,6 @@
     { n:"MineBug", r:"Manager", c:"Management", s:"closed" },
     { n:"MineNight", r:"Co-Dueño", c:"Management", s:"resign" },
     { n:"ArkanMc", r:"Operador", c:"Management", s:"resign" },
-    { n:"RotiunMc", r:"Manager", c:"Management", s:"closed" },
     { n:"KagadaMc", r:"Coordinador y Media Manager", c:"Management", s:"resign" },
     { n:"RazBoxNet", r:"Manager", c:"Management", s:"resign" },
     { n:"WillowMc", r:"Dueño", c:"Management", s:"resign" },
@@ -796,7 +880,7 @@
     /* Comunidades */
     { n:"!NotLove", r:"Founder", c:"Comunidades", s:"actual" },
     { n:"Camilolocho", r:"Community Manager", c:"Comunidades", s:"actual" },
-    { n:"SDL eSport", r:"Fortnite - Encargado", c:"Comunidades", s:"resign" }
+    { n:"SDL eSport", r:"Fortnite - Encargado", c:"Comunidades", s:"resign" },
     { n:"BoxPvP Tierlist", r:"Operador", c:"Comunidades", s:"resign" },
     { n:"Sloter", r:"Community Helper", c:"Comunidades", s:"resign" },
     { n:"Lunar Ember", r:"Manager / Owner", c:"Comunidades", s:"closed" },
@@ -855,13 +939,15 @@
     }
 
     grid.innerHTML = list.map(function(s, i){
-      return '<article class="server-card" style="--i:' + i + '">' +
+      var sid = servers.indexOf(s);
+      return '<article class="server-card" style="--i:' + i + '" data-sid="' + sid + '" tabindex="0" role="button" aria-label="Ver detalles de ' + esc(s.n + ", " + s.r + ", " + statusLabels[s.s]) + '">' +
         '<div class="server-top">' +
           '<h3 class="server-name">' + esc(s.n) + '</h3>' +
           '<span class="status ' + s.s + '"><i></i>' + statusLabels[s.s] + '</span>' +
         '</div>' +
         '<div class="server-role">' + esc(s.r) + '</div>' +
         '<div class="server-cat">' + esc(s.c) + '</div>' +
+        '<span class="open-hint" aria-hidden="true">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>' +
       '</article>';
     }).join("");
 
@@ -880,6 +966,107 @@
 
   renderFilters();
   renderServers();
+
+  /* ---------- Modal de detalles de servidor ---------- */
+  var statusNotes = {
+    actual: "Sigo formando parte de este proyecto actualmente.",
+    resign: "Experiencia finalizada por decisión propia.",
+    demote: "Ciclo finalizado por decisión del equipo.",
+    closed: "El proyecto cerró sus puertas.",
+    historial: "Experiencia previa dentro de mi trayectoria."
+  };
+  var modal = document.getElementById("serverModal");
+  var modalClose = document.getElementById("modalClose");
+  var modalMono = document.getElementById("modalMono");
+  var modalTitle = document.getElementById("modalTitle");
+  var modalCat = document.getElementById("modalCat");
+  var modalRole = document.getElementById("modalRole");
+  var modalArea = document.getElementById("modalArea");
+  var modalStatus = document.getElementById("modalStatus");
+  var modalNote = document.getElementById("modalNote");
+  var lastFocus = null;
+
+  function openServerModal(s, opener){
+    if (!s) return;
+    modalMono.textContent = (s.n.replace(/^!/, "").charAt(0) || "?").toUpperCase();
+    modalTitle.textContent = s.n;
+    modalCat.textContent = s.c;
+    modalRole.textContent = s.r;
+    modalArea.textContent = s.c;
+    modalStatus.className = "status " + s.s;
+    modalStatus.innerHTML = "<i></i>" + statusLabels[s.s];
+    modalNote.textContent = statusNotes[s.s] || "";
+    lastFocus = opener || document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+
+  function closeServerModal(){
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  grid.addEventListener("click", function(e){
+    var card = e.target.closest ? e.target.closest(".server-card") : null;
+    if (!card) return;
+    var sid = parseInt(card.getAttribute("data-sid"), 10);
+    openServerModal(servers[sid], card);
+  });
+  grid.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest ? e.target.closest(".server-card") : null;
+    if (!card) return;
+    e.preventDefault();
+    card.click();
+  });
+  modalClose.addEventListener("click", closeServerModal);
+  modal.addEventListener("click", function(e){
+    if (e.target === modal) closeServerModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape"){ closeServerModal(); }
+    else if (e.key === "Tab"){ e.preventDefault(); modalClose.focus(); }
+  });
+
+  /* ---------- Rotador de roles ---------- */
+  var rotator = document.getElementById("roleRotator");
+  var pills = rotator ? Array.prototype.slice.call(rotator.querySelectorAll(".role-pill")) : [];
+  var roleIndex = 0;
+  var roleTimer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setActiveRole(i){
+    if (!pills.length) return;
+    roleIndex = (i + pills.length) % pills.length;
+    pills.forEach(function(p, idx){ p.classList.toggle("active", idx === roleIndex); });
+  }
+  function stopRoleRotation(){
+    if (roleTimer){ clearInterval(roleTimer); roleTimer = null; }
+  }
+  function startRoleRotation(){
+    if (reduceMotion || pills.length < 2) return;
+    stopRoleRotation();
+    roleTimer = setInterval(function(){ setActiveRole(roleIndex + 1); }, 2600);
+  }
+  pills.forEach(function(p, idx){
+    p.addEventListener("click", function(){ setActiveRole(idx); startRoleRotation(); });
+    p.addEventListener("mouseenter", stopRoleRotation);
+    p.addEventListener("focus", stopRoleRotation);
+  });
+  if (rotator){
+    rotator.addEventListener("mouseleave", startRoleRotation);
+    rotator.addEventListener("focusout", startRoleRotation);
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) stopRoleRotation(); else startRoleRotation();
+  });
+  startRoleRotation();
 
   /* ---------- Menú móvil ---------- */
   var burger = document.getElementById("burger");
@@ -902,14 +1089,50 @@
   /* ---------- Header + barra de progreso ---------- */
   var header = document.getElementById("header");
   var progress = document.getElementById("progress");
+  var backTop = document.getElementById("backTop");
   function onScroll(){
     var y = window.scrollY || document.documentElement.scrollTop;
     header.classList.toggle("scrolled", y > 12);
     var h = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    if (backTop) backTop.classList.toggle("show", y > 520);
   }
   window.addEventListener("scroll", onScroll, { passive:true });
   onScroll();
+
+  if (backTop){
+    backTop.addEventListener("click", function(){
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Brillo que sigue al cursor ---------- */
+  document.addEventListener("pointermove", function(e){
+    if (e.pointerType === "touch") return;
+    var card = e.target.closest ? e.target.closest(".service-card, .server-card, .review") : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  }, { passive:true });
+
+  /* ---------- Inclinación 3D de la tarjeta de perfil ---------- */
+  var profileArea = document.querySelector(".profile-area");
+  var profileCard = document.querySelector(".profile-card");
+  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (profileArea && profileCard && finePointer && !reduceMotion){
+    profileArea.addEventListener("pointermove", function(e){
+      var r = profileCard.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      profileCard.classList.add("is-tilting");
+      profileCard.style.transform = "rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 9).toFixed(2) + "deg) translateZ(4px)";
+    });
+    profileArea.addEventListener("pointerleave", function(){
+      profileCard.classList.remove("is-tilting");
+      profileCard.style.transform = "";
+    });
+  }
 
   /* ---------- Nav activo según sección ---------- */
   var sections = ["inicio", "sobre-mi", "trayectoria", "resenas", "contacto"];
